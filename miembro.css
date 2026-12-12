@@ -1,0 +1,142 @@
+/* =========================================================
+   MERCURY RACING · Páginas de cada integrante (escena 3D)
+   ========================================================= */
+
+/* Altura del recorrido: cuanto más alto, más lento gira al bajar */
+.escena {
+  position: relative;
+  height: 420vh;
+  background: var(--negro);
+}
+
+.escena__fija {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.escena__lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Nombre y cargo del principio ---------- */
+
+.escena__intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13vh;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.escena__intro h1 {
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.escena__intro h1 span { color: var(--oro); }
+
+.escena__cargo {
+  margin-top: 14px;
+  font-family: var(--titulos);
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.escena__baja {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.escena__baja i {
+  width: 2px;
+  height: 34px;
+  background: linear-gradient(var(--oro), transparent);
+  animation: bajar 1.6s ease-in-out infinite;
+}
+@keyframes bajar {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---------- Texto final (entra por la derecha) ---------- */
+
+.escena__texto {
+  position: absolute;
+  top: 50%;
+  right: max(20px, calc((100vw - var(--ancho)) / 2));
+  width: min(470px, 42vw);
+  transform: translate(60px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.escena__texto.visible { pointer-events: auto; }
+
+.escena__texto h2 {
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+.escena__texto > p:not(.etiqueta) { color: #d6d1c6; margin-bottom: 20px; }
+.escena__texto .lista-check { margin-bottom: 28px; }
+
+/* ---------- Cargando ---------- */
+
+.escena__carga {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  transform: translateX(-50%);
+  color: var(--suave);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: opacity 0.4s;
+}
+.escena__carga.oculto { opacity: 0; }
+
+/* ---------- Móvil: la persona arriba y el texto abajo ---------- */
+
+@media (max-width: 760px) {
+  .escena__intro { top: 11vh; }
+
+  .escena__texto {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 90px 22px 34px;
+    transform: translateY(60px);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.92) 28%, #000);
+  }
+  .escena__texto h2 { font-size: 2.2rem; }
+  .escena__texto .lista-check { display: none; }
+  .escena__texto > p:not(.etiqueta) { margin-bottom: 18px; font-size: 0.95rem; }
+}
