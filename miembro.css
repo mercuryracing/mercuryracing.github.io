@@ -58,7 +58,7 @@
 }
 
 .escena__baja {
-  position: fixed;
+  position: absolute;
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%);

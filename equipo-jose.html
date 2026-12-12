@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>José Muñoz · Ingeniero de fabricación | Mercury Racing</title>
+  <meta name="description" content="José Muñoz, ingeniero de fabricación de Mercury Racing, escudería del IES Santo Domingo en STEM Racing España.">
+  <link rel="icon" href="logo-coche.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="miembro.css">
+
+  <!-- Librería 3D (Three.js), se carga desde internet -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="pagina-miembro">
+
+  <header class="cabecera con-fondo" id="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="index.html" class="marca" aria-label="Mercury Racing, ir al inicio">
+        <img src="logo-coche.jpg" alt="" class="marca__icono">
+        <span class="marca__texto">MERCURY <b>RACING</b></span>
+      </a>
+      <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="equipo.html" class="activo">Equipo</a>
+        <a href="index.html#competiciones">Competiciones</a>
+        <a href="index.html#patrocinio">Patrocinio</a>
+        <a href="index.html#contacto" class="menu__destacado">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      ESCENA 3D
+      - data-modelo: el archivo 3D de esta persona (.glb). Si no existe, sale un muñeco provisional.
+      - data-giro-inicial: corrige hacia dónde mira el escaneo (en grados) si sale torcido.
+      - data-sentido: 1 o -1, cambia hacia qué lado gira al bajar.
+    -->
+    <section class="escena" id="escena"
+             data-modelo="jose.glb"
+             data-giro-inicial="0"
+             data-sentido="1">
+
+      <div class="escena__fija">
+        <canvas class="escena__lienzo" id="lienzo"></canvas>
+
+        <!-- Nombre y cargo (al principio, se van al bajar) -->
+        <div class="escena__intro" id="intro">
+          <p class="etiqueta">Mercury Racing · El equipo</p>
+          <h1>José <span>Muñoz</span></h1>
+          <p class="escena__cargo">Ingeniero de fabricación</p>
+        </div>
+
+        <!-- Texto que entra por la derecha al final del giro -->
+        <div class="escena__texto" id="textoMiembro">
+          <p class="etiqueta">Ingeniero de fabricación</p>
+          <h2>José <span>Muñoz</span></h2>
+          <p>Convierto los diseños en piezas reales: me encargo de fabricar y montar el coche y de comprobar que todo funciona.</p>
+          <ul class="lista-check">
+            <li><b>Fabricación:</b> preparar y producir las piezas del coche.</li>
+            <li><b>Ensayos:</b> pruebas y mediciones, como los ensayos de fuerza en fábrica.</li>
+            <li><b>Calidad:</b> que cada pieza cumpla las medidas del reglamento.</li>
+          </ul>
+          <a href="equipo.html" class="boton boton--linea">← Volver al equipo</a>
+        </div>
+
+        <div class="escena__baja" id="baja">
+          <span>Baja</span>
+          <i></i>
+        </div>
+
+        <div class="escena__carga" id="carga">Cargando…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="cuadros"></div>
+    <p class="pie__legal contenedor">© 2026 Mercury Racing · Escudería de STEM Racing España</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script type="module" src="miembro3d.js"></script>
+</body>
+</html>

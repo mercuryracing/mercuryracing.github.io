@@ -13,6 +13,7 @@ const lienzo = document.getElementById('lienzo');
 const intro = document.getElementById('intro');
 const texto = document.getElementById('textoMiembro');
 const carga = document.getElementById('carga');
+const baja = document.getElementById('baja');
 
 const archivoModelo = seccion.dataset.modelo;
 const giroInicial = THREE.MathUtils.degToRad(Number(seccion.dataset.giroInicial || 0));
@@ -202,6 +203,7 @@ function animar() {
   const fuera = tramo(p, 0, 0.18);
   intro.style.opacity = 1 - fuera;
   intro.style.transform = `translateY(${-40 * fuera}px)`;
+  if (baja) baja.style.opacity = 1 - tramo(p, 0, 0.08);
 
   // 5. Texto final: entra por la derecha (por abajo en móvil)
   const entra = suave(tramo(p, 0.8, 0.95));

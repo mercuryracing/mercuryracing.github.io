@@ -331,7 +331,7 @@ p + p { margin-top: 14px; }
 
 .equipo-rejilla {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
@@ -365,6 +365,16 @@ p + p { margin-top: 14px; }
 }
 .miembro h3 { font-size: 1.2rem; }
 .miembro p { color: var(--suave); font-size: 0.92rem; }
+
+/* Tarjetas de integrante que llevan a su página */
+.miembro--enlace { text-decoration: none; color: inherit; cursor: pointer; }
+.miembro__ver {
+  display: block;
+  margin-top: 2px;
+  color: var(--oro);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
 
 /* ---------- Línea de tiempo ---------- */
 
@@ -653,7 +663,7 @@ p + p { margin-top: 14px; }
   .portada__botones { justify-content: center; }
 
   .dos-columnas { grid-template-columns: 1fr; gap: 40px; }
-  .equipo-rejilla { grid-template-columns: repeat(2, 1fr); }
+  .equipo-rejilla { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
 
   .hito__tarjeta { grid-template-columns: 1fr; }
   .hito__fotos { height: 260px; }
