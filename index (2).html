@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercury Racing | Escudería STEM Racing · IES Santo Domingo</title>
+  <meta name="description" content="Mercury Racing es la escudería del IES Santo Domingo (El Puerto de Santa María) en STEM Racing España. Diseñamos, fabricamos y competimos con nuestro propio monoplaza a escala.">
+  <link rel="icon" href="img/logo-coche.jpg">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ============ MENÚ ============ -->
+  <header class="cabecera" id="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="marca" aria-label="Mercury Racing, ir al inicio">
+        <img src="img/logo-coche.jpg" alt="" class="marca__icono">
+        <span class="marca__texto">MERCURY <b>RACING</b></span>
+      </a>
+
+      <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#competiciones">Competiciones</a>
+        <a href="#patrocinio">Patrocinio</a>
+        <a href="#contacto" class="menu__destacado">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PORTADA ============ -->
+    <!-- Aquí irá el coche en 3D que se despieza con el scroll. De momento, el logo. -->
+    <section class="portada" id="inicio">
+      <div class="portada__brillo"></div>
+      <div class="contenedor portada__fila">
+        <div class="portada__texto">
+          <p class="etiqueta">STEM Racing España · IES Santo Domingo</p>
+          <h1>No diseñamos un coche, <span>diseñamos rendimiento.</span></h1>
+          <p class="portada__lema">Velocidad, precisión, evolución.</p>
+          <div class="portada__botones">
+            <a href="equipo.html" class="boton boton--oro">Conoce al equipo</a>
+            <a href="coche.html" class="boton boton--linea">Descubre el coche</a>
+          </div>
+        </div>
+        <div class="portada__visual" id="hueco3d">
+          <img src="img/logo.jpg" alt="Logo de Mercury Racing" class="portada__logo">
+        </div>
+      </div>
+      <a href="#nosotros" class="portada__flecha" aria-label="Bajar">
+        <span></span>
+      </a>
+    </section>
+
+    <div class="cuadros"></div>
+
+    <!-- ============ QUIÉNES SOMOS ============ -->
+    <section class="seccion" id="nosotros">
+      <div class="contenedor dos-columnas">
+        <div class="aparece">
+          <p class="etiqueta">Quiénes somos</p>
+          <h2>Un equipo, <span>un monoplaza.</span></h2>
+          <p>Mercury Racing es la escudería del <strong>IES Santo Domingo</strong>, en El Puerto de Santa María. Somos estudiantes de Bachillerato unidos por la ingeniería, la innovación y la competición.</p>
+          <p>En STEM Racing no solo diseñamos y fabricamos un coche a escala propulsado por CO2: también montamos nuestro stand, buscamos financiación, gestionamos nuestras redes y defendemos el proyecto ante un jurado, como una escudería de verdad.</p>
+          <div class="cifras">
+            <div><b>4</b><span>integrantes</span></div>
+            <div><b>2ª</b><span>temporada</span></div>
+            <div><b>CO2</b><span>propulsión</span></div>
+          </div>
+        </div>
+        <figure class="foto-marco aparece">
+          <img src="img/equipo-exterior.jpg" alt="Los integrantes de Mercury Racing con el polo del equipo" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPO (vista previa) ============ -->
+    <section class="seccion seccion--oscura" id="equipo">
+      <div class="contenedor">
+        <div class="cabeza-seccion aparece">
+          <p class="etiqueta">El equipo</p>
+          <h2>Cada uno, <span>su puesto en el box.</span></h2>
+        </div>
+        <div class="equipo-rejilla">
+          <article class="miembro aparece"><span class="miembro__ini">JM</span><h3>José Muñoz</h3><p>Ingeniero de fabricación</p></article>
+          <article class="miembro aparece"><span class="miembro__ini">MV</span><h3>Michael Vichi</h3><p>Gerente de recursos</p></article>
+          <article class="miembro aparece"><span class="miembro__ini">IM</span><h3>Inés Mayolín</h3><p>Diseñadora gráfica</p></article>
+          <article class="miembro aparece"><span class="miembro__ini">PM</span><h3>Pablo Martín</h3><p>Director de marketing</p></article>
+        </div>
+        <div class="centro aparece">
+          <a href="equipo.html" class="boton boton--oro">Conoce al equipo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPETICIONES ============ -->
+    <section class="seccion" id="competiciones">
+      <div class="contenedor">
+        <div class="cabeza-seccion aparece">
+          <p class="etiqueta">Competiciones y momentos</p>
+          <h2>Nuestro camino <span>hasta la parrilla.</span></h2>
+          <p class="cabeza-seccion__sub">Temporada 2025-26</p>
+        </div>
+
+        <ol class="linea-tiempo">
+
+          <li class="hito aparece">
+            <div class="hito__punto"></div>
+            <div class="hito__tarjeta">
+              <div class="hito__fotos hito__fotos--una">
+                <img src="img/radio-puerto.jpg" alt="Entrevista a Mercury Racing en Radio Puerto" loading="lazy">
+              </div>
+              <div class="hito__texto">
+                <span class="hito__tipo">Medios</span>
+                <h3>Entrevista en Radio Puerto</h3>
+                <p class="hito__lugar">El Puerto de Santa María</p>
+                <p>Fuimos a Radio Puerto a contar qué es STEM Racing, cómo trabajamos como escudería y por qué nos metimos en este reto.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito aparece">
+            <div class="hito__punto"></div>
+            <div class="hito__tarjeta">
+              <div class="hito__fotos">
+                <img src="img/cadiz-entrevista.jpg" alt="Entrevista al equipo en el Pit Explain de Cádiz" loading="lazy">
+                <img src="img/cadiz-visita.jpg" alt="El equipo explicando el proyecto a un visitante" loading="lazy">
+              </div>
+              <div class="hito__texto">
+                <span class="hito__tipo">Evento</span>
+                <h3>Pit Explain</h3>
+                <p class="hito__lugar">Cádiz</p>
+                <p>Presentamos el proyecto en nuestro stand, explicamos el coche y el túnel de viento a los visitantes y atendimos a varios medios.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito aparece">
+            <div class="hito__punto"></div>
+            <div class="hito__tarjeta">
+              <div class="hito__fotos">
+                <video src="img/fabrica-ensayo.mp4" poster="img/fabrica-ensayo-poster.jpg" autoplay muted loop playsinline aria-label="Ensayo de fuerza sobre una rueda"></video>
+                <img src="img/fabrica-equipo.jpg" alt="El equipo revisando los datos del ensayo en el ordenador" loading="lazy">
+              </div>
+              <div class="hito__texto">
+                <span class="hito__tipo">Ingeniería</span>
+                <h3>Ensayos de fuerza en fábrica</h3>
+                <p class="hito__lugar">Visita a una fábrica</p>
+                <p>Llevamos nuestras ruedas a una fábrica para someterlas a ensayos de fuerza y medirlas con precisión. Datos reales para mejorar el diseño.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito aparece">
+            <div class="hito__punto hito__punto--oro"></div>
+            <div class="hito__tarjeta">
+              <div class="hito__fotos">
+                <img src="img/jerez-equipo-stand.jpg" alt="El equipo delante de su stand en la fase regional de Jerez" loading="lazy">
+                <img src="img/jerez-salida.jpg" alt="Un integrante preparando la salida en la pista" loading="lazy">
+              </div>
+              <div class="hito__texto">
+                <span class="hito__tipo hito__tipo--oro">Competición</span>
+                <h3>Fase regional</h3>
+                <p class="hito__lugar">Jerez de la Frontera · Museos de la Atalaya</p>
+                <p>Nuestra primera competición: carreras en pista, stand propio, portfolios técnico y de empresa y presentación ante el jurado.</p>
+                <!-- RESULTADOS: cuando los tengamos, añadir aquí una línea, por ejemplo:
+                <p class="hito__resultado">🏆 Premio a ...</p> -->
+              </div>
+            </div>
+          </li>
+
+          <li class="hito hito--futuro aparece">
+            <div class="hito__punto hito__punto--vivo"></div>
+            <div class="hito__tarjeta hito__tarjeta--futuro">
+              <span class="hito__tipo hito__tipo--oro">Temporada 2026-27</span>
+              <h3>En marcha…</h3>
+              <p>Nuevo coche, nuevos retos. Lo que venga lo verás aquí.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <div class="cuadros"></div>
+
+    <!-- ============ PATROCINIO ============ -->
+    <section class="seccion seccion--oscura" id="patrocinio">
+      <div class="contenedor">
+        <div class="cabeza-seccion aparece">
+          <p class="etiqueta">Patrocinio</p>
+          <h2>Gracias a quienes <span>empujan con nosotros.</span></h2>
+        </div>
+
+        <!-- Cuando tengamos los logos en buena calidad, sustituir cada nombre por <img src="img/patrocinadores/...">  -->
+        <p class="etiqueta etiqueta--centro aparece">Nos apoyaron en la temporada 2025-26</p>
+        <div class="patrocinadores aparece">
+          <div class="patrocinador">Técnicas Gades</div>
+          <div class="patrocinador">Apemsa<small>Aguas del Puerto</small></div>
+          <div class="patrocinador">Mazda Tempul Motor</div>
+        </div>
+        <p class="apoyo aparece">Con el apoyo del <strong>IES Santo Domingo</strong> y de <strong>STEM Racing España</strong>.</p>
+
+        <div class="dos-columnas dos-columnas--arriba bloque-patrocinio">
+          <div class="aparece">
+            <h3 class="subtitulo">Qué ganas patrocinándonos</h3>
+            <ul class="lista-check">
+              <li><b>Visibilidad de marca:</b> tu logo en el coche, las camisetas, nuestras redes, la web y los vídeos.</li>
+              <li><b>Innovación y tecnología:</b> tu marca unida a un proyecto STEM que impulsa el talento joven.</li>
+              <li><b>Contenido:</b> fotos, vídeos y campañas conjuntas en redes y medios locales.</li>
+              <li><b>Reputación:</b> reconocimiento público como impulsor de vocaciones científicas.</li>
+            </ul>
+          </div>
+          <div class="aparece">
+            <h3 class="subtitulo">Qué necesitamos</h3>
+            <div class="necesidades">
+              <div><b>1</b>Aportes económicos</div>
+              <div><b>2</b>Préstamo de materiales</div>
+              <div><b>3</b>Asesoramiento técnico o empresarial</div>
+              <div><b>4</b>Transporte a las competiciones</div>
+            </div>
+            <div class="botones-fila">
+              <a href="docs/dossier-patrocinio.pdf" class="boton boton--oro" target="_blank" rel="noopener">Ver dossier</a>
+              <a href="#contacto" class="boton boton--linea">Patrocínanos</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GoFundMe -->
+        <div class="crowdfunding aparece">
+          <div>
+            <h3>Sé parte de este proyecto tú también</h3>
+            <p>Cada aportación nos ayuda con materiales, fabricación y desplazamientos. Si quieres empujar con nosotros, aquí tienes nuestra campaña.</p>
+          </div>
+          <a href="https://www.gofundme.com/f/conseguir-nuestro-objetivo" class="boton boton--oro" target="_blank" rel="noopener">Apóyanos en GoFundMe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor contacto aparece">
+        <p class="etiqueta">Contacto</p>
+        <h2>¿Hablamos?</h2>
+        <p class="contacto__texto">Para patrocinios, medios o cualquier pregunta, escríbenos. Y si quieres seguir el día a día del equipo, estamos en Instagram.</p>
+        <div class="botones-fila botones-fila--centro">
+          <a href="mailto:mercurioracingf1@gmail.com" class="boton boton--oro">mercurioracingf1@gmail.com</a>
+          <a href="https://www.instagram.com/1mercury_racing/" class="boton boton--linea" target="_blank" rel="noopener">Síguenos en Instagram</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="cuadros"></div>
+    <div class="contenedor pie__fila">
+      <div class="pie__marca">
+        <img src="img/logo-coche.jpg" alt="" class="marca__icono">
+        <div>
+          <b>MERCURY RACING</b>
+          <span>IES Santo Domingo · El Puerto de Santa María</span>
+        </div>
+      </div>
+      <div class="redes">
+        <a href="https://www.instagram.com/1mercury_racing/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="relleno"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@1mercury.racing" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.5 5 4.7"/></svg>
+        </a>
+        <a href="https://x.com/1mercury_Racing" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </a>
+        <a href="mailto:mercurioracingf1@gmail.com" aria-label="Correo">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="pie__legal contenedor">© 2026 Mercury Racing · Escudería de STEM Racing España</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
