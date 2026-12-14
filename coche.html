@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El coche | Mercury Racing</title>
+  <meta name="description" content="Nuestro primer monoplaza de STEM Racing: diseño en Fusion 360, aerodinámica en Ansys Discovery, túnel de viento, ensayos y fabricación CNC.">
   <link rel="icon" href="logo-coche.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="coche.css">
 </head>
 <body>
 
@@ -32,19 +34,130 @@
   </header>
 
   <main>
-    <!-- PÁGINA EN CONSTRUCCIÓN: aquí irá el visor 3D del coche y los estudios realizados -->
-    <section class="portada">
+
+    <!-- ============ PRIMER MONOPLAZA ============ -->
+    <section class="coche-portada">
       <div class="portada__brillo"></div>
-      <div class="contenedor contacto">
-        <p class="etiqueta">El coche</p>
-        <h1 style="font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;font-style:italic;margin-bottom:18px">El nuevo coche <span style="color:var(--oro)">está en el taller.</span></h1>
-        <p class="contacto__texto">Aquí podrás ver nuestro monoplaza en 3D, girarlo, ampliarlo y conocer los estudios que hemos hecho para diseñarlo.</p>
-        <div class="botones-fila botones-fila--centro">
-          <a href="index.html" class="boton boton--oro">Volver al inicio</a>
-          <a href="https://www.instagram.com/1mercury_racing/" class="boton boton--linea" target="_blank" rel="noopener">Síguenos en Instagram</a>
+      <div class="contenedor coche-portada__fila">
+        <div class="aparece">
+          <p class="etiqueta">El coche · Temporada 2025-26</p>
+          <h1>Nuestro primer <span>monoplaza.</span></h1>
+          <p class="coche-portada__texto">El coche con el que aprendimos todo: diseño, fabricación, ensayos y competición. Nos llevó tan lejos como pudo.</p>
+          <a href="#proceso" class="boton boton--oro">Cómo lo hicimos</a>
+        </div>
+        <!-- Aquí irá el visor 3D del coche (girar y ampliar). De momento, el render. -->
+        <figure class="coche-visor aparece">
+          <img src="coche-render.jpg" alt="Render del primer monoplaza de Mercury Racing diseñado en Fusion 360">
+          <figcaption>Render del diseño en Fusion 360 · Visor 3D muy pronto</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="cuadros"></div>
+
+    <!-- ============ PROCESO ============ -->
+    <section class="seccion" id="proceso">
+      <div class="contenedor">
+        <div class="cabeza-seccion aparece">
+          <p class="etiqueta">Así lo hicimos</p>
+          <h2>Del ordenador <span>a la pista.</span></h2>
+        </div>
+
+        <!-- 1. Diseño -->
+        <article class="paso aparece">
+          <div class="paso__texto">
+            <span class="paso__num">01</span>
+            <h3>Diseño en Fusion 360</h3>
+            <p>Diseñamos cada pieza en 3D: carrocería, alerones, ruedas y ejes, siempre dentro de las medidas que marca el reglamento de STEM Racing.</p>
+          </div>
+          <div class="paso__visual paso__visual--claro">
+            <div class="tres-fotos">
+              <img src="aleron-a.png" alt="Versión del alerón trasero" loading="lazy">
+              <img src="aleron-b.png" alt="Otra versión del alerón trasero" loading="lazy">
+              <img src="aleron-c.png" alt="Versión final del alerón trasero" loading="lazy">
+            </div>
+            <p class="paso__pie">Algunas de las versiones del alerón trasero que probamos</p>
+          </div>
+        </article>
+
+        <!-- 2. Aerodinámica -->
+        <article class="paso paso--ancho aparece">
+          <div class="paso__texto">
+            <span class="paso__num">02</span>
+            <h3>Aerodinámica con CFD</h3>
+            <p>Simulamos el coche en Ansys Discovery con el aire entrando a 20 m/s para ver por dónde pasa y dónde se frena. Los colores marcan la velocidad del aire: en azul, donde se frena; en rojo, donde va más rápido. Así vimos la estela que se forma detrás del coche.</p>
+            <div class="leyenda">
+              <span>0 m/s</span>
+              <i></i>
+              <span>26 m/s</span>
+            </div>
+          </div>
+          <div class="cfd-rejilla">
+            <img src="cfd-lateral.jpg" alt="Simulación de aire vista de lado" loading="lazy" class="cfd-rejilla__ancha">
+            <img src="cfd-planta.jpg" alt="Líneas de corriente vistas desde arriba" loading="lazy">
+            <img src="cfd-lineas.jpg" alt="Líneas de corriente en 3D alrededor del coche" loading="lazy">
+          </div>
+        </article>
+
+        <!-- 3. Túnel de viento -->
+        <article class="paso aparece">
+          <div class="paso__texto">
+            <span class="paso__num">03</span>
+            <h3>Túnel de viento</h3>
+            <p>Además de simularlo en el ordenador, lo probamos en nuestro túnel de viento, que también llevamos a los eventos para enseñar a los visitantes cómo trabaja el aire sobre el coche.</p>
+          </div>
+          <figure class="paso__visual">
+            <img src="tunel-viento.jpg" alt="El túnel de viento de Mercury Racing con el coche dentro" loading="lazy">
+          </figure>
+        </article>
+
+        <!-- 4. Ensayos de fuerza -->
+        <article class="paso aparece">
+          <div class="paso__texto">
+            <span class="paso__num">04</span>
+            <h3>Ensayos de fuerza en las ruedas</h3>
+            <p>Llevamos las ruedas a una fábrica para someterlas a ensayos de fuerza y medirlas con precisión. Datos reales para saber cuánto aguantan y mejorar el diseño.</p>
+          </div>
+          <figure class="paso__visual">
+            <video src="fabrica-ensayo.mp4" poster="fabrica-ensayo-poster.jpg" autoplay muted loop playsinline aria-label="Ensayo de fuerza sobre una rueda"></video>
+          </figure>
+        </article>
+
+        <!-- 5. Fabricación -->
+        <article class="paso aparece">
+          <div class="paso__texto">
+            <span class="paso__num">05</span>
+            <h3>Fabricación con CNC</h3>
+            <p>La carrocería se mecanizó con CNC a partir del bloque oficial de STEM Racing, en dos fases: primero una cara y después la otra.</p>
+          </div>
+          <div class="paso__visual paso__visual--claro">
+            <div class="tres-fotos">
+              <img src="cnc-bloque.png" alt="Bloque oficial de STEM Racing" loading="lazy">
+              <img src="cnc-arriba.png" alt="Mecanizado de la parte de arriba" loading="lazy">
+              <img src="cnc-abajo.png" alt="Mecanizado de la parte de abajo" loading="lazy">
+            </div>
+            <p class="paso__pie">Bloque oficial · cara superior · cara inferior</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ NUEVO COCHE ============ -->
+    <section class="seccion seccion--oscura">
+      <div class="contenedor">
+        <div class="nuevo-coche aparece">
+          <span class="hito__tipo hito__tipo--oro">Temporada 2026-27</span>
+          <h2>El nuevo coche <span>ya está en el taller.</span></h2>
+          <p>Estamos aplicando todo lo que aprendimos con nuestro primer monoplaza para hacerlo más rápido, más ligero y más preciso. Muy pronto, aquí.</p>
+          <div class="botones-fila">
+            <a href="https://www.instagram.com/1mercury_racing/" class="boton boton--oro" target="_blank" rel="noopener">Síguelo en Instagram</a>
+            <a href="index.html" class="boton boton--linea">Volver al inicio</a>
+          </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="pie">

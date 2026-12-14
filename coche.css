@@ -1,0 +1,161 @@
+/* =========================================================
+   MERCURY RACING · Página del coche
+   ========================================================= */
+
+/* ---------- Primer monoplaza ---------- */
+
+.coche-portada {
+  position: relative;
+  padding: 150px 0 90px;
+  overflow: hidden;
+}
+
+.coche-portada__fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.coche-portada h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 900;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+.coche-portada h1 span { color: var(--oro); display: block; }
+
+.coche-portada__texto {
+  color: #d6d1c6;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.coche-visor {
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background: #b4b4b4;
+}
+.coche-visor img { width: 100%; }
+.coche-visor figcaption {
+  background: var(--negro-3);
+  color: var(--suave);
+  font-size: 0.85rem;
+  padding: 12px 16px;
+}
+
+/* ---------- Pasos del proceso ---------- */
+
+.paso {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 50px;
+  align-items: center;
+  padding: 50px 0;
+  border-top: 1px solid var(--borde);
+}
+.paso:first-of-type { border-top: 0; padding-top: 0; }
+
+.paso--ancho { grid-template-columns: 1fr; gap: 30px; }
+.paso--ancho .paso__texto { max-width: 760px; }
+
+.paso__num {
+  font-family: var(--titulos);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--oro);
+  opacity: 0.85;
+}
+.paso__texto h3 { font-size: 1.9rem; margin: 10px 0 12px; }
+.paso__texto p { color: #d6d1c6; }
+
+.paso__visual {
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+.paso__visual img, .paso__visual video { width: 100%; }
+
+.paso__visual--claro {
+  background: #ffffff;
+  padding: 20px;
+}
+.paso__pie {
+  text-align: center;
+  color: #6b665c;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.tres-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* ---------- CFD ---------- */
+
+.cfd-rejilla {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10px;
+}
+.cfd-rejilla img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+.cfd-rejilla__ancha { grid-column: 1 / -1; height: auto !important; }
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+.leyenda i {
+  flex: 0 1 220px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #0000ff, #00b4ff, #00e676, #ffeb3b, #ff9800, #ff1e1e);
+}
+
+/* ---------- Nuevo coche ---------- */
+
+.nuevo-coche {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 50px 30px;
+  border: 1px dashed var(--oro);
+  border-radius: var(--radio);
+  background: linear-gradient(120deg, rgba(201, 151, 58, 0.12), transparent 70%);
+}
+.nuevo-coche h2 { margin-top: 16px; }
+.nuevo-coche p { color: #d6d1c6; }
+.nuevo-coche .botones-fila { justify-content: center; }
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 900px) {
+  .coche-portada { padding-top: 110px; }
+  .coche-portada__fila { grid-template-columns: 1fr; gap: 36px; }
+  .paso { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+  .cfd-rejilla { grid-template-columns: 1fr; }
+  .cfd-rejilla img { height: auto; }
+}
+
+@media (max-width: 600px) {
+  .paso__visual--claro { padding: 12px; }
+  .tres-fotos { gap: 6px; }
+  .nuevo-coche { padding: 36px 20px; }
+  .nuevo-coche .boton { width: 100%; text-align: center; }
+}
