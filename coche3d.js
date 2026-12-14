@@ -25,6 +25,10 @@ const escena = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
+const abajo = new THREE.DirectionalLight(0xffffff, 0.8); // luz para ver los bajos
+abajo.position.set(0, -3, 0);
+escena.add(abajo);
+
 const luz = new THREE.DirectionalLight(0xfff1d6, 1.6);
 luz.position.set(2, 3, 2);
 escena.add(luz);
@@ -39,7 +43,8 @@ controles.enableDamping = true;
 controles.enablePan = false;
 controles.autoRotate = true;
 controles.autoRotateSpeed = 1.6;
-controles.maxPolarAngle = THREE.MathUtils.degToRad(84);
+controles.minPolarAngle = 0;
+controles.maxPolarAngle = Math.PI; // se puede ver también por debajo
 
 // Al tocarlo deja de girar solo; vuelve a girar a los 4 segundos
 let espera;

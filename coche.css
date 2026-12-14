@@ -53,16 +53,19 @@
   transition: opacity 0.8s;
 }
 .coche-visor__lienzo canvas:active { cursor: grabbing; }
-.coche-visor__poster {
+.coche-visor__carga {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.8s;
+  display: grid;
+  place-items: center;
+  color: var(--suave);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: opacity 0.5s;
 }
 .coche-visor.cargado canvas { opacity: 1; }
-.coche-visor.cargado .coche-visor__poster { opacity: 0; }
+.coche-visor.cargado .coche-visor__carga { opacity: 0; }
 .coche-visor figcaption {
   background: var(--negro-3);
   color: var(--suave);
