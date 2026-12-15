@@ -13,6 +13,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="estilos.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -40,27 +48,33 @@
 
   <main>
 
-    <!-- ============ PORTADA ============ -->
-    <!-- Aquí irá el coche en 3D que se despieza con el scroll. De momento, el logo. -->
-    <section class="portada" id="inicio">
-      <div class="portada__brillo"></div>
-      <div class="contenedor portada__fila">
-        <div class="portada__texto">
+    <!-- ============ PORTADA 3D ============ -->
+    <!-- El coche empieza despiezado; al bajar se monta y sale disparado con humo de CO2 -->
+    <section class="portada3d" id="inicio" data-modelo="coche.glb">
+      <div class="portada3d__fija">
+        <canvas id="lienzoPortada" aria-hidden="true"></canvas>
+
+        <div class="portada3d__intro" id="portadaIntro">
+          <p class="etiqueta">STEM Racing España · IES Santo Domingo</p>
+          <p class="portada3d__marca">MERCURY <span>RACING</span></p>
+          <p class="portada3d__lema">Velocidad, precisión, evolución.</p>
+        </div>
+
+        <div class="portada3d__pista" id="portadaPista">
+          <span>Baja para montarlo</span>
+          <i></i>
+        </div>
+
+        <div class="portada3d__final" id="portadaFinal">
+          <img src="logo.jpg" alt="Logo de Mercury Racing" class="portada3d__logo">
           <p class="etiqueta">STEM Racing España · IES Santo Domingo</p>
           <h1>No diseñamos un coche, <span>diseñamos rendimiento.</span></h1>
-          <p class="portada__lema">Velocidad, precisión, evolución.</p>
           <div class="portada__botones">
             <a href="equipo.html" class="boton boton--oro">Conoce al equipo</a>
             <a href="coche.html" class="boton boton--linea">Descubre el coche</a>
           </div>
         </div>
-        <div class="portada__visual" id="hueco3d">
-          <img src="logo.jpg" alt="Logo de Mercury Racing" class="portada__logo">
-        </div>
       </div>
-      <a href="#nosotros" class="portada__flecha" aria-label="Bajar">
-        <span></span>
-      </a>
     </section>
 
     <div class="cuadros"></div>
@@ -292,5 +306,6 @@
   </footer>
 
   <script src="main.js"></script>
+  <script type="module" src="portada3d.js"></script>
 </body>
 </html>

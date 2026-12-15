@@ -275,6 +275,120 @@ p + p { margin-top: 14px; }
   100% { opacity: 0; transform: translateY(14px); }
 }
 
+/* ---------- Portada 3D (coche que se monta y sale disparado) ---------- */
+
+.portada3d {
+  position: relative;
+  height: 400vh;
+  background: var(--negro);
+}
+.portada3d__fija {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.portada3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portada3d__intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13vh;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.portada3d__marca {
+  font-family: var(--titulos);
+  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.portada3d__marca span { color: var(--oro); }
+.portada3d__lema {
+  margin-top: 12px;
+  color: var(--suave);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.08em;
+}
+
+.portada3d__pista {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--suave);
+  pointer-events: none;
+}
+.portada3d__pista i {
+  width: 2px;
+  height: 34px;
+  background: linear-gradient(var(--oro), transparent);
+  animation: pista 1.6s ease-in-out infinite;
+}
+@keyframes pista {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.portada3d__final {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -9rem;
+  text-align: center;
+  padding: 0 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+.portada3d__final.visible { pointer-events: auto; }
+.portada3d__final h1 {
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 900;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+.portada3d__final h1 span { color: var(--oro); display: block; }
+.portada3d__final .portada__botones { justify-content: center; }
+.portada3d__logo { display: none; }
+
+/* Si el 3D no puede cargarse (o el usuario prefiere menos movimiento) */
+.portada3d.sin3d { height: auto; }
+.portada3d.sin3d .portada3d__fija { position: relative; height: auto; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 110px 0 60px; }
+.portada3d.sin3d canvas,
+.portada3d.sin3d .portada3d__intro,
+.portada3d.sin3d .portada3d__pista { display: none; }
+.portada3d.sin3d .portada3d__final { position: relative; top: auto; margin-top: 0; opacity: 1 !important; transform: none !important; pointer-events: auto; }
+.portada3d.sin3d .portada3d__logo { display: block; width: min(260px, 60vw); margin: 0 auto 20px; mix-blend-mode: lighten; }
+
+@media (max-width: 760px) {
+  .portada3d { height: 340vh; }
+  .portada3d__intro { top: 13vh; }
+  .portada3d__final { margin-top: -8rem; }
+  .portada3d__final .portada__botones { flex-direction: column; align-items: stretch; padding: 0 10px; }
+  .portada3d__final .boton { text-align: center; }
+}
+
 /* ---------- Secciones ---------- */
 
 .seccion { padding: 110px 0; }

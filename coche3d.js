@@ -8,6 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { aplicarAcabados } from './materiales3d.js';
 
 const visor = document.getElementById('visor3d');
 const lienzo = document.getElementById('lienzoCoche');
@@ -77,6 +78,7 @@ cargador.setMeshoptDecoder(MeshoptDecoder);
 
 cargador.load(archivo, (gltf) => {
   const coche = gltf.scene;
+  aplicarAcabados(coche);
   const caja = new THREE.Box3().setFromObject(coche);
   const tam = caja.getSize(new THREE.Vector3());
   const centro = caja.getCenter(new THREE.Vector3());
@@ -92,7 +94,7 @@ cargador.load(archivo, (gltf) => {
   escena.add(suelo);
 
   controles.target.set(0, tam.y * 0.4, 0);
-  camara.position.set(largo * 1.15, largo * 0.5, largo * 1.15);
+  camara.position.set(largo * 0.85, largo * 0.4, largo * 0.85);
   controles.minDistance = largo * 0.6;
   controles.maxDistance = largo * 2.4;
   controles.update();
