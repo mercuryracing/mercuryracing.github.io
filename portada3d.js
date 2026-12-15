@@ -65,7 +65,7 @@ function iniciar() {
   const fogonazo = new THREE.PointLight(0xffd9a0, 0, 0.6, 2);
   escena.add(fogonazo);
 
-  // Brillo dorado en el suelo y línea de la pista
+  // Brillo dorado en el suelo
   const tex = (() => {
     const c = document.createElement('canvas');
     c.width = c.height = 256;
@@ -87,13 +87,6 @@ function iniciar() {
   suelo.rotation.x = -Math.PI / 2;
   escena.add(suelo);
 
-  const linea = new THREE.Mesh(
-    new THREE.PlaneGeometry(12, 0.0012),
-    new THREE.MeshBasicMaterial({ color: 0xc9973a, transparent: true, opacity: 0 })
-  );
-  linea.rotation.x = -Math.PI / 2;
-  linea.position.y = 0.0005;
-  escena.add(linea);
 
   // ---------- Humo ----------
   const N = 320;
@@ -283,9 +276,6 @@ function iniciar() {
       humoGeo.attributes.position.needsUpdate = true;
       humoGeo.attributes.alfa.needsUpdate = true;
       humoGeo.attributes.tam.needsUpdate = true;
-
-      // línea de pista: aparece al montarse
-      linea.material.opacity = 0.35 * tramo(p, 0.45, 0.6);
     }
 
     // 4. Cámara: de tres cuartos y alta (despiece) a lateral (salida)
