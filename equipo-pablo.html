@@ -12,15 +12,6 @@
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="miembro.css">
 
-  <!-- Librería 3D (Three.js), se carga desde internet -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body class="pagina-miembro">
 
@@ -45,18 +36,20 @@
 
   <main>
     <!--
-      ESCENA 3D
-      - data-modelo: el archivo 3D de esta persona (.glb). Si no existe, sale un muñeco provisional.
-      - data-giro-inicial: corrige hacia dónde mira el escaneo (en grados) si sale torcido.
-      - data-sentido: 1 o -1, cambia hacia qué lado gira al bajar.
+      ESCENA CON VÍDEO DE GIRO
+      - data-fotogramas: nombre de los fotogramas del giro ({n} = 00, 01, 02...)
+      - data-total: cuántos fotogramas hay
     -->
-    <section class="escena" id="escena"
-             data-modelo="pablo.glb"
-             data-giro-inicial="0"
-             data-sentido="1">
+    <section class="escena escena--video" id="escena"
+             data-fotogramas="pablo-{n}.webp"
+             data-total="40">
 
       <div class="escena__fija">
-        <canvas class="escena__lienzo" id="lienzo"></canvas>
+        <div class="escena__suelo" id="sueloBrillo"></div>
+        <div class="escena__persona" id="capaCuerpo">
+          <canvas id="secuencia" aria-label="Pablo Martín girándose"></canvas>
+        </div>
+        <img src="pablo-cerca.webp" alt="Pablo Martín con los brazos cruzados" class="escena__primer-plano" id="primerPlano">
 
         <!-- Nombre y cargo (al principio, se van al bajar) -->
         <div class="escena__intro" id="intro">
@@ -94,6 +87,6 @@
   </footer>
 
   <script src="main.js"></script>
-  <script type="module" src="miembro3d.js"></script>
+  <script src="miembro-secuencia.js"></script>
 </body>
 </html>

@@ -140,3 +140,34 @@
   .escena__texto .lista-check { display: none; }
   .escena__texto > p:not(.etiqueta) { margin-bottom: 18px; font-size: 0.95rem; }
 }
+
+/* ---------- Versión con vídeo de giro (fotogramas reales) ---------- */
+
+.escena--video .escena__persona,
+.escena--video .escena__primer-plano {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.escena--video .escena__persona canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.escena--video .escena__primer-plano {
+  opacity: 0;
+  object-fit: contain;
+  object-position: bottom;
+}
+.escena__suelo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70vh;
+  height: 16vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(201, 151, 58, 0.5), rgba(201, 151, 58, 0.14) 40%, transparent 70%);
+  pointer-events: none;
+}
