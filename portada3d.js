@@ -131,6 +131,7 @@ function iniciar() {
   let alto = 0.05;
   let tobera = new THREE.Vector3(); // salida de la cápsula de CO2
   let listo = false;
+  let tListo = 0; // momento en que el coche terminó de cargar
 
   // ---------- Montaje ----------
   // Cada pieza entra por donde entraría de verdad: primero va a un punto
@@ -174,6 +175,28 @@ function iniciar() {
       const radio = 0.95;
       return [Math.cos(ang) * radio, 0.18 + Math.sin(ang * 2) * 0.08, Math.sin(ang) * radio];
     },
+    // 4. Taller: piezas ordenadas en el suelo en dos filas, vistas desde arriba
+    taller: (d, nombre, pp, tiempo, g) => {
+      const fila = {
+        aleron_delantero: [-0.62, 0.46], eje_del: [-0.36, 0.46], rueda_del_izq: [-0.12, 0.46],
+        rueda_del_der: [0.12, 0.46], capsula_co2: [0.4, 0.46], aleron_trasero: [0.68, 0.46],
+        piloto: [-0.5, -0.46], cabina: [-0.24, -0.46], eje_tra: [0.04, -0.46],
+        rueda_tra_izq: [0.28, -0.46], rueda_tra_der: [0.52, -0.46],
+      }[nombre];
+      if (!fila) return [0, 0, 0]; // la carrocería espera en el centro
+      // a ras de suelo: compensa la altura de la pieza y la de su punto de aproximación
+      const suelo = -g.userData.base.y / L - d.via[1] + 0.02;
+      return [fila[0] - d.via[0], suelo, fila[1] - d.via[2]];
+    },
+    // 5. Explosión: el coche aparece montado, estalla a cámara lenta y al bajar se recompone
+    explosion: (d, nombre, pp, tiempo) => {
+      const E = salida(limitar((tiempo - tListo - 0.7) / 1.1));
+      const fuera = INICIO.despiece(d, nombre);
+      const out = [0, 0, 0];
+      for (let e = 0; e < 3; e++) out[e] = -d.via[e] * (1 - E) + fuera[e] * 1.25 * E;
+      out[3] = E; // los giros también empiezan en cero
+      return out;
+    },
   };
 
   // Cámara de cada animación: giro (azim) y altura (elev) al principio y al final
@@ -181,10 +204,12 @@ function iniciar() {
     despiece: { azim: [-0.75, 0.05, 0.38], elev: [0.42, 0.1], lejos: [3.4, 2.3], miraIni: [0.34, 0.42] },
     lluvia:   { azim: [0.55, -0.06, 0.3], elev: [0.04, 0.12], lejos: [3.0, 2.2], miraIni: [0.55, 0.62] },
     remolino: { azim: [-2.7, 0.05, 0.36], elev: [0.62, 0.1], lejos: [3.6, 2.5], miraIni: [0.2, 0.3] },
+    taller:   { azim: [-0.02, 0.05, 0.38], elev: [1.25, 0.1], lejos: [3.0, 2.4], miraIni: [0.0, 0.0], miraZ: 0.32 },
+    explosion:{ azim: [-0.4, 0.05, 0.38], elev: [0.22, 0.1], lejos: [3.3, 2.4], miraIni: [0.34, 0.42] },
   };
 
   // Elegir animación: al azar, sin repetir la de la última visita.
-  // (Para probar una concreta: index.html?anim=lluvia)
+  // (Para probar una concreta: index.html?anim=lluvia, remolino, taller o explosion)
   const NOMBRES = Object.keys(CAMARAS);
   let anim = new URLSearchParams(location.search).get('anim');
   if (!NOMBRES.includes(anim)) {
@@ -231,6 +256,7 @@ function iniciar() {
     suelo.scale.setScalar(L * 2.2);
     humoMat.uniforms.escala.value = window.innerHeight * 0.6;
     listo = true;
+    tListo = reloj.elapsedTime;
     seccion.classList.add('cargado');
   }, undefined, sinPortada3D);
 
@@ -284,7 +310,7 @@ function iniciar() {
         const d = PIEZAS[nombre] || { via: [0, 0.3, 0], r: [0, 0, 0], orden: 4 };
         const ini = 0.06 + d.orden * 0.042;
         const k = salida(tramo(p, ini, ini + 0.22));
-        const extra = INICIO[anim](d, nombre, p, tiempo);
+        const extra = INICIO[anim](d, nombre, p, tiempo, g);
         // tramo 1 (k de 0 a 0,6): del inicio al punto de aproximación, girando hasta quedar recta
         // tramo 2 (k de 0,6 a 1): encaje recto hasta su sitio
         const k1 = suave(limitar(k / 0.6));
@@ -295,7 +321,7 @@ function iniciar() {
           tmpV.setComponent(e, desdeVia * (1 - k2) * L * escala + (e === 1 ? bob * L : 0));
         }
         g.position.copy(g.userData.base).add(tmpV);
-        const giro = 1 - k1;
+        const giro = (1 - k1) * (extra.length > 3 ? extra[3] : 1);
         g.rotation.set(d.r[0] * giro, d.r[1] * giro, d.r[2] * giro);
       });
 
@@ -345,7 +371,7 @@ function iniciar() {
     const d0 = distPara(L * (movil ? C.lejos[1] : C.lejos[0])) * 1.05;
     const d1 = distPara(L * (movil ? 1.15 : 1.9));
     const dist = mezcla(d0, d1, cam);
-    const mira = new THREE.Vector3(0, mezcla(L * (movil ? C.miraIni[1] : C.miraIni[0]), alto * 0.55, cam), 0);
+    const mira = new THREE.Vector3(0, mezcla(L * (movil ? C.miraIni[1] : C.miraIni[0]), alto * 0.55, cam), -(C.miraZ || 0) * L * (1 - cam));
     camara.position.set(
       mira.x + Math.sin(azim) * Math.cos(elev) * dist,
       mira.y + Math.sin(elev) * dist,
