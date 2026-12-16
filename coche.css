@@ -186,3 +186,172 @@
   .nuevo-coche { padding: 36px 20px; }
   .nuevo-coche .boton { width: 100%; text-align: center; }
 }
+
+/* ---------- Visor: despiece y pantalla completa ---------- */
+
+.visor-barra {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.coche-visor.cargado .visor-barra { opacity: 1; }
+.visor-barra > * { pointer-events: auto; }
+
+.visor-boton {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  border: 1px solid var(--borde);
+  background: rgba(10, 9, 8, 0.75);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.2s;
+}
+.visor-boton:hover { transform: translateY(-1px); }
+.visor-boton--oro { background: #c9973a; border-color: #c9973a; color: #0b0a08; }
+.visor-boton--oro:hover { background: #d9a94a; }
+.visor-boton--icono {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* Nombre y explicación de la pieza elegida */
+.visor-panel {
+  position: absolute;
+  left: 12px;
+  bottom: 62px;
+  max-width: min(360px, calc(100% - 24px));
+  background: rgba(10, 9, 8, 0.82);
+  border: 1px solid var(--borde);
+  border-left: 3px solid #c9973a;
+  border-radius: 10px;
+  padding: 12px 16px 14px;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.35s, transform 0.35s;
+}
+.coche-visor.pieza-elegida .visor-panel { opacity: 1; transform: none; pointer-events: auto; }
+.visor-panel__nombre {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #c9973a;
+  margin: 6px 0 4px;
+}
+.visor-panel__texto { color: #d6d1c6; font-size: 0.88rem; line-height: 1.45; margin: 0; }
+.visor-volver {
+  font: inherit;
+  font-size: 0.78rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--suave);
+  cursor: pointer;
+}
+.visor-volver:hover { color: #fff; }
+
+/* Fila con el nombre de cada pieza */
+.visor-lista {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px;
+  z-index: 3;
+  scrollbar-width: none;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.visor-lista::-webkit-scrollbar { display: none; }
+.coche-visor.despiezado .visor-lista { opacity: 1; transform: none; pointer-events: auto; }
+.visor-chip {
+  flex: none;
+  font: inherit;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 7px 13px;
+  border: 1px solid var(--borde);
+  background: rgba(10, 9, 8, 0.75);
+  color: #d6d1c6;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.visor-chip:hover { color: #fff; border-color: #c9973a; }
+.visor-chip.activa { background: #c9973a; border-color: #c9973a; color: #0b0a08; font-weight: 700; }
+
+.visor-pista {
+  position: absolute;
+  bottom: 62px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.coche-visor.despiezado:not(.pieza-elegida) .visor-pista { opacity: 1; }
+
+/* Pantalla completa */
+.coche-visor.en-grande {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  border-radius: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transform: none !important;
+  opacity: 1 !important;
+}
+.coche-visor.en-grande .coche-visor__lienzo { aspect-ratio: auto; flex: 1; }
+.coche-visor.en-grande figcaption { display: none; }
+.coche-visor:fullscreen { width: 100%; height: 100%; }
+html.visor-abierto, html.visor-abierto body { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .coche-visor__lienzo { aspect-ratio: 1 / 1.08; }
+  .visor-panel__texto {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .coche-visor.en-grande .visor-panel__texto { display: block; }
+  .visor-boton { font-size: 0.78rem; padding: 8px 14px; }
+  .visor-panel { bottom: 58px; padding: 10px 13px 12px; }
+  .visor-panel__nombre { font-size: 1rem; }
+  .visor-panel__texto { font-size: 0.82rem; }
+  .visor-pista { bottom: 56px; font-size: 0.62rem; }
+}
