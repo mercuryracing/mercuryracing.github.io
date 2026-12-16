@@ -151,11 +151,15 @@
   will-change: transform, opacity;
   pointer-events: none;
 }
-.escena--video .escena__persona canvas {
+.escena--video .escena__persona canvas,
+.escena--video .escena__persona img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
+.escena--video .escena__persona img { opacity: 0; }
 .escena--video .escena__primer-plano {
   opacity: 0;
   object-fit: contain;

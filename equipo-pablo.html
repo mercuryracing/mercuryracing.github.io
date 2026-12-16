@@ -42,14 +42,16 @@
     -->
     <section class="escena escena--video" id="escena"
              data-fotogramas="pablo-{n}.webp"
-             data-total="40">
+             data-total="40"
+             data-final="pablo-final.webp">
 
       <div class="escena__fija">
         <div class="escena__suelo" id="sueloBrillo"></div>
         <div class="escena__persona" id="capaCuerpo">
           <canvas id="secuencia" aria-label="Pablo Martín girándose"></canvas>
+          <!-- último fotograma en alta calidad, para el acercamiento final -->
+          <img src="pablo-final.webp" alt="Pablo Martín con los brazos cruzados" id="fotoFinal">
         </div>
-        <img src="pablo-cerca.webp" alt="Pablo Martín con los brazos cruzados" class="escena__primer-plano" id="primerPlano">
 
         <!-- Nombre y cargo (al principio, se van al bajar) -->
         <div class="escena__intro" id="intro">

@@ -1,14 +1,14 @@
 // =========================================================
 // MERCURY RACING · Página de integrante con vídeo de giro
 // La persona empieza de espaldas y lejos; al bajar se gira
-// (fotogramas del vídeo), se acerca, pasa al primer plano
-// y entra el texto por la derecha.
+// (fotogramas del vídeo), se acerca y la imagen se amplía
+// de cintura para arriba. Al final entra el texto por la derecha.
 // =========================================================
 
 const seccion = document.getElementById('escena');
 const capaCuerpo = document.getElementById('capaCuerpo');
 const lienzo = document.getElementById('secuencia');
-const primerPlano = document.getElementById('primerPlano');
+const fotoFinal = document.getElementById('fotoFinal');
 const suelo = document.getElementById('sueloBrillo');
 const intro = document.getElementById('intro');
 const baja = document.getElementById('baja');
@@ -85,43 +85,35 @@ function animar(ahora) {
   // 3. Paso al primer plano
   const zoom = suave(tramo(p, 0.58, 0.8));
 
-  // Destino del primer plano
-  const altoCerca = movil ? vh * 0.6 : vh * 0.92;
+  // Dónde queda la persona al final
   const centroCerca = movil ? vw * 0.5 : Math.max(vw * 0.3, 240);
 
-  // Cuerpo entero (zoomFinal y bajada: calibrados para que encaje con el primer plano)
-  const zoomFinal = movil ? 1.85 : 2.3;
-  const bajada = movil ? 0.39 : 0.52;
+  // Cuerpo entero. Al final se amplía hasta verse de cintura para arriba
+  // (zoomFinal = cuánto se amplía)
+  const zoomFinal = movil ? 1.97 : 2.4;
   const altoBase = mezcla(vh * (movil ? 0.42 : 0.5), vh * (movil ? 0.62 : 0.78), acerca);
   const alto = altoBase * mezcla(1, zoomFinal, zoom);
   const cx = mezcla(vw * 0.5, centroCerca, zoom);
-  const pie = mezcla(vh * 0.9, vh * 0.9 + alto * bajada, zoom); // al acercarse, los pies salen por abajo
+  // la cabeza baja suavemente a su sitio final y nunca se sale por arriba;
+  // los pies, en cambio, salen por abajo al ampliar
+  const cabezaIni = vh * 0.9 - altoBase * 0.97;
+  const cabezaFin = vh * (movil ? 0.12 : 0.06);
+  const pie = mezcla(cabezaIni, cabezaFin, zoom) - alto * 0.03 + alto;
   const ancho = alto * proporcion;
   capaCuerpo.style.width = `${ancho}px`;
   capaCuerpo.style.height = `${alto}px`;
   capaCuerpo.style.transform = `translate(${cx - ancho / 2}px, ${pie - alto}px)`;
-  capaCuerpo.style.opacity = 1 - tramo(zoom, 0.5, 0.85);
-  capaCuerpo.style.filter = `brightness(${mezcla(0.55, 1, acerca)})`;
+    capaCuerpo.style.filter = `brightness(${mezcla(0.55, 1, acerca)})`;
 
   // Brillo del suelo bajo los pies
   suelo.style.transform = `translate(${cx}px, ${pie}px) translate(-50%, -50%) scale(${alto / vh})`;
   suelo.style.opacity = 1 - zoom;
 
-  // Primer plano: se coloca siempre encima del cuerpo entero, para que
-  // el cambio de una imagen a otra no se note (calibrado al final del zoom)
-  const proporcionCerca = primerPlano.naturalWidth ? primerPlano.naturalWidth / primerPlano.naturalHeight : 0.48;
-  const basePP = movil ? vh * 0.74 : vh;
-  const alto1 = vh * (movil ? 0.62 : 0.78) * zoomFinal;
-  const arriba1 = vh * 0.9 + alto1 * bajada - alto1;
-  const K = altoCerca / alto1;
-  const desfase = (basePP - altoCerca - arriba1) / alto1;
-  const altoPP = alto * K;
-  const anchoPP = altoPP * proporcionCerca;
-  const arribaPP = (pie - alto) + desfase * alto;
-  primerPlano.style.width = `${anchoPP}px`;
-  primerPlano.style.height = `${altoPP}px`;
-  primerPlano.style.transform = `translate(${cx - anchoPP / 2}px, ${arribaPP}px)`;
-  primerPlano.style.opacity = tramo(zoom, 0.45, 0.8);
+  // Al terminar el giro se cambia al último fotograma en alta calidad
+  // (es la misma imagen, así que no se nota; solo gana nitidez al ampliarla)
+  const enFinal = giro >= 1;
+  fotoFinal.style.opacity = enFinal ? 1 : 0;
+  lienzo.style.opacity = enFinal ? 0 : 1;
 
   // 4. Textos
   const fuera = tramo(p, 0, 0.16);
