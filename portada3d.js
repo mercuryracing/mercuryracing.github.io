@@ -132,21 +132,70 @@ function iniciar() {
   let tobera = new THREE.Vector3(); // salida de la cápsula de CO2
   let listo = false;
 
-  // Posiciones de despiece (en "largos de coche") y orden de montaje
-  const DESPIECE = {
-    eje_del:          { p: [-0.32, -0.16, 0],    r: [0, 0.5, 0.2],    orden: 0 },
-    eje_tra:          { p: [0.3, -0.2, 0],       r: [0, -0.5, -0.2],  orden: 0 },
-    rueda_del_izq:    { p: [-0.3, 0.02, -0.55],  r: [0.8, 0.3, 0],    orden: 1 },
-    rueda_del_der:    { p: [-0.3, 0.02, 0.55],   r: [-0.8, -0.3, 0],  orden: 1 },
-    rueda_tra_izq:    { p: [0.32, 0.02, -0.6],   r: [0.7, -0.4, 0],   orden: 2 },
-    rueda_tra_der:    { p: [0.32, 0.02, 0.6],    r: [-0.7, 0.4, 0],   orden: 2 },
-    carroceria:       { p: [0, 0.12, 0],         r: [0.12, 0.25, 0.04], orden: 3 },
-    capsula_co2:      { p: [0.85, 0.18, 0.12],   r: [0, 0.8, 0.5],    orden: 4 },
-    cabina:           { p: [-0.12, 0.55, 0.1],   r: [0.5, 0.3, 0.3],  orden: 5 },
-    piloto:           { p: [-0.1, 0.82, -0.06],  r: [0.6, -0.4, 0.2], orden: 6 },
-    aleron_delantero: { p: [-0.62, 0.3, 0.06],   r: [0.4, -0.6, 0.25], orden: 7 },
-    aleron_trasero:   { p: [0.6, 0.5, -0.06],    r: [-0.3, 0.6, 0.25], orden: 8 },
+  // ---------- Montaje ----------
+  // Cada pieza entra por donde entraría de verdad: primero va a un punto
+  // de aproximación ("via", relativo a su sitio) y desde ahí se encaja en línea recta.
+  // Así ninguna pieza atraviesa a otra (la cápsula entra por detrás, por su hueco).
+  // Medidas en "largos de coche". orden = turno de montaje.
+  const PIEZAS = {
+    carroceria:       { via: [0, 0.22, 0],     r: [0.12, 0.25, 0.04], orden: 0 },
+    eje_del:          { via: [0, 0, 0.55],     r: [0, 0.6, 0],        orden: 1 },
+    eje_tra:          { via: [0, 0, -0.55],    r: [0, -0.6, 0],       orden: 1 },
+    rueda_del_izq:    { via: [0, 0, -0.32],    r: [0.8, 0.3, 0],      orden: 2 },
+    rueda_del_der:    { via: [0, 0, 0.32],     r: [-0.8, -0.3, 0],    orden: 2 },
+    rueda_tra_izq:    { via: [0, 0, -0.32],    r: [0.7, -0.4, 0],     orden: 3 },
+    rueda_tra_der:    { via: [0, 0, 0.32],     r: [-0.7, 0.4, 0],     orden: 3 },
+    capsula_co2:      { via: [0.62, 0, 0],     r: [0, 0.9, 0.5],      orden: 4 },
+    cabina:           { via: [0, 0.3, 0],      r: [0.5, 0.3, 0.3],    orden: 5 },
+    piloto:           { via: [0, 0.32, 0],     r: [0.6, -0.4, 0.2],   orden: 6 },
+    aleron_delantero: { via: [-0.35, 0, 0],    r: [0.4, -0.6, 0.25],  orden: 7 },
+    aleron_trasero:   { via: [0, 0.3, 0],      r: [-0.3, 0.6, 0.25],  orden: 8 },
   };
+
+  // Dónde está cada pieza al principio, según la animación elegida
+  // (posición extra sobre su punto de aproximación)
+  const INICIO = {
+    // 1. Despiece: piezas flotando alrededor del coche
+    despiece: (d, nombre) => {
+      const tabla = {
+        carroceria: [0, 0.05, 0], eje_del: [-0.3, -0.2, 0.25], eje_tra: [0.3, -0.22, -0.25],
+        rueda_del_izq: [-0.3, 0.05, -0.3], rueda_del_der: [-0.3, 0.05, 0.3],
+        rueda_tra_izq: [0.3, 0.05, -0.32], rueda_tra_der: [0.3, 0.05, 0.32],
+        capsula_co2: [0.28, 0.15, 0.1], cabina: [-0.1, 0.3, 0.1], piloto: [-0.1, 0.5, -0.06],
+        aleron_delantero: [-0.3, 0.3, 0.06], aleron_trasero: [0.5, 0.25, -0.06],
+      };
+      return tabla[nombre] || [0, 0.3, 0];
+    },
+    // 2. Lluvia: las piezas caen desde arriba, una detrás de otra
+    lluvia: (d) => (d.orden === 0 ? [0, 0.05, 0] : [0, 2.2 + d.orden * 0.18, 0]),
+    // 3. Remolino: las piezas giran en círculo alrededor del coche
+    remolino: (d, nombre, pp, tiempo) => {
+      const ang = d.orden * 0.7 + pp * 7 + tiempo * 0.25;
+      const radio = 0.95;
+      return [Math.cos(ang) * radio, 0.18 + Math.sin(ang * 2) * 0.08, Math.sin(ang) * radio];
+    },
+  };
+
+  // Cámara de cada animación: giro (azim) y altura (elev) al principio y al final
+  const CAMARAS = {
+    despiece: { azim: [-0.75, 0.05, 0.38], elev: [0.42, 0.1], lejos: [3.4, 2.3], miraIni: [0.34, 0.42] },
+    lluvia:   { azim: [0.55, -0.06, 0.3], elev: [0.04, 0.12], lejos: [3.0, 2.2], miraIni: [0.55, 0.62] },
+    remolino: { azim: [-2.7, 0.05, 0.36], elev: [0.62, 0.1], lejos: [3.6, 2.5], miraIni: [0.2, 0.3] },
+  };
+
+  // Elegir animación: al azar, sin repetir la de la última visita.
+  // (Para probar una concreta: index.html?anim=lluvia)
+  const NOMBRES = Object.keys(CAMARAS);
+  let anim = new URLSearchParams(location.search).get('anim');
+  if (!NOMBRES.includes(anim)) {
+    let anterior = null;
+    try { anterior = localStorage.getItem('mercury-anim'); } catch (e) {}
+    const opciones = NOMBRES.filter((n) => n !== anterior);
+    anim = opciones[Math.floor(Math.random() * opciones.length)];
+    try { localStorage.setItem('mercury-anim', anim); } catch (e) {}
+  }
+  seccion.dataset.anim = anim;
+
 
   const cargador = new GLTFLoader();
   cargador.setMeshoptDecoder(MeshoptDecoder);
@@ -230,15 +279,24 @@ function iniciar() {
     if (listo) {
       // 1. Montaje: cada pieza llega en su turno
       const flota = 1 - tramo(p, 0, 0.2);
+      const escala = movil ? 0.8 : 1;
       Object.entries(piezas).forEach(([nombre, g]) => {
-        const d = DESPIECE[nombre] || { p: [0, 0.3, 0], r: [0, 0, 0], orden: 4 };
+        const d = PIEZAS[nombre] || { via: [0, 0.3, 0], r: [0, 0, 0], orden: 4 };
         const ini = 0.06 + d.orden * 0.042;
-        const k = salida(tramo(p, ini, ini + 0.2));
-        const sep = (1 - k) * (movil ? 0.75 : 1);
-        const bob = Math.sin(tiempo * 1.3 + d.orden) * 0.012 * L * flota;
-        tmpV.set(d.p[0] * L * sep, d.p[1] * L * sep * 0.7 + bob, d.p[2] * L * sep);
+        const k = salida(tramo(p, ini, ini + 0.22));
+        const extra = INICIO[anim](d, nombre, p, tiempo);
+        // tramo 1 (k de 0 a 0,6): del inicio al punto de aproximación, girando hasta quedar recta
+        // tramo 2 (k de 0,6 a 1): encaje recto hasta su sitio
+        const k1 = suave(limitar(k / 0.6));
+        const k2 = suave(limitar((k - 0.6) / 0.4));
+        const bob = Math.sin(tiempo * 1.3 + d.orden) * 0.012 * flota;
+        for (let e = 0; e < 3; e++) {
+          const desdeVia = d.via[e] + extra[e] * (1 - k1);
+          tmpV.setComponent(e, desdeVia * (1 - k2) * L * escala + (e === 1 ? bob * L : 0));
+        }
         g.position.copy(g.userData.base).add(tmpV);
-        g.rotation.set(d.r[0] * (1 - k), d.r[1] * (1 - k), d.r[2] * (1 - k));
+        const giro = 1 - k1;
+        g.rotation.set(d.r[0] * giro, d.r[1] * giro, d.r[2] * giro);
       });
 
       // 2. Disparo
@@ -280,12 +338,14 @@ function iniciar() {
 
     // 4. Cámara: de tres cuartos y alta (despiece) a lateral (salida)
     const cam = suave(tramo(p, 0.05, 0.62));
-    const azim = mezcla(-0.75, movil ? 0.38 : 0.05, cam); // al final, la cámara queda un poco por detrás: el coche se aleja
-    const elev = mezcla(0.42, 0.1, cam);
-    const d0 = distPara(L * (movil ? 2.3 : 3.4)) * 1.05;
+    const C = CAMARAS[anim];
+    // al final, la cámara queda un poco por detrás: el coche se aleja
+    const azim = mezcla(C.azim[0], movil ? C.azim[2] : C.azim[1], cam);
+    const elev = mezcla(C.elev[0], C.elev[1], cam);
+    const d0 = distPara(L * (movil ? C.lejos[1] : C.lejos[0])) * 1.05;
     const d1 = distPara(L * (movil ? 1.15 : 1.9));
     const dist = mezcla(d0, d1, cam);
-    const mira = new THREE.Vector3(0, mezcla(L * (movil ? 0.42 : 0.34), alto * 0.55, cam), 0);
+    const mira = new THREE.Vector3(0, mezcla(L * (movil ? C.miraIni[1] : C.miraIni[0]), alto * 0.55, cam), 0);
     camara.position.set(
       mira.x + Math.sin(azim) * Math.cos(elev) * dist,
       mira.y + Math.sin(elev) * dist,
