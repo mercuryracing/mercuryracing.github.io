@@ -5,15 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pablo Martín · Director de marketing | Mercury Racing</title>
   <meta name="description" content="Pablo Martín, director de marketing de Mercury Racing, escudería del IES Santo Domingo en STEM Racing España.">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mercury Racing">
+  <meta property="og:title" content="Pablo Martín · Director de marketing | Mercury Racing">
+  <meta property="og:description" content="Pablo Martín, director de marketing de Mercury Racing, escudería del IES Santo Domingo en STEM Racing España.">
+  <meta property="og:url" content="https://mercuryracing.github.io/equipo-pablo.html">
+  <meta property="og:image" content="https://mercuryracing.github.io/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo-coche.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="miembro.css">
+  <link rel="stylesheet" href="perfil.css?v=1">
 
 </head>
-<body class="pagina-miembro">
+<body class="pagina-miembro pagina-perfil">
 
   <header class="cabecera con-fondo" id="cabecera">
     <div class="contenedor cabecera__fila">
@@ -36,49 +46,35 @@
 
   <main>
     <!--
-      ESCENA CON VÍDEO DE GIRO
-      - data-fotogramas: nombre de los fotogramas del giro ({n} = 00, 01, 02...)
-      - data-total: cuántos fotogramas hay
+      PERFIL (versión sin 3D)
+      Cuando tengamos los vídeos de giro de cada uno, esta página vuelve a la versión con la escena.
     -->
-    <section class="escena escena--video" id="escena"
-             data-fotogramas="pablo-{n}.webp"
-             data-total="40"
-             data-final="pablo-final.webp">
+    <section class="perfil">
+      <p class="perfil__fondo" aria-hidden="true">MARTÍN</p>
 
-      <div class="escena__fija">
-        <div class="escena__suelo" id="sueloBrillo"></div>
-        <div class="escena__persona" id="capaCuerpo">
-          <canvas id="secuencia" aria-label="Pablo Martín girándose"></canvas>
-          <!-- último fotograma en alta calidad, para el acercamiento final -->
-          <img src="pablo-final.webp" alt="Pablo Martín con los brazos cruzados" id="fotoFinal">
+      <div class="contenedor perfil__rejilla">
+        <div class="perfil__insignia aparece" aria-hidden="true">
+          <img src="logo-coche.jpg" alt="" class="perfil__logo">
+          <span class="perfil__ini">PM</span>
+          <span class="perfil__temporada">Mercury Racing · Temporada 2026-27</span>
+          <div class="perfil__cuadros"></div>
         </div>
 
-        <!-- Nombre y cargo (al principio, se van al bajar) -->
-        <div class="escena__intro" id="intro">
+        <div class="perfil__texto aparece">
           <p class="etiqueta">Mercury Racing · El equipo</p>
           <h1>Pablo <span>Martín</span></h1>
-          <p class="escena__cargo">Director de marketing</p>
-        </div>
-
-        <!-- Texto que entra por la derecha al final del giro -->
-        <div class="escena__texto" id="textoMiembro">
-          <p class="etiqueta">Director de marketing</p>
-          <h2>Pablo <span>Martín</span></h2>
+          <p class="perfil__cargo">Director de marketing</p>
           <p>Me encargo de que Mercury Racing se vea y se escuche: nuestras redes, la imagen del equipo y la relación con los patrocinadores.</p>
           <ul class="lista-check">
             <li><b>Redes sociales:</b> contenido, campañas y el día a día del equipo.</li>
             <li><b>Imagen de marca:</b> que todo lo que sacamos tenga el sello Mercury.</li>
             <li><b>Patrocinios:</b> buscar empresas que empujen con nosotros.</li>
           </ul>
-          <a href="equipo.html" class="boton boton--linea">← Volver al equipo</a>
+          <div class="perfil__botones">
+            <a href="equipo.html" class="boton boton--linea">← Volver al equipo</a>
+            <a href="equipo-ines.html" class="boton boton--oro">Siguiente: Inés Mayolín →</a>
+          </div>
         </div>
-
-        <div class="escena__baja" id="baja">
-          <span>Baja</span>
-          <i></i>
-        </div>
-
-        <div class="escena__carga" id="carga">Cargando…</div>
       </div>
     </section>
   </main>
@@ -89,6 +85,5 @@
   </footer>
 
   <script src="main.js"></script>
-  <script src="miembro-secuencia.js"></script>
 </body>
 </html>
